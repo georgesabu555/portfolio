@@ -171,10 +171,45 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .highlight h4 { font-size: .95rem; margin-bottom: 6px; }
 .highlight p { color: var(--muted); font-size: .92rem; margin: 0; }
 .highlight:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* ===== Education ===== */
+.edu {
+    margin-top: 36px;
+}
 
-.edu { margin-top: 36px; }
-.edu-list li { padding: 10px 0; border-bottom: 1px dashed var(--border); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.edu-list li {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
 
+    display: grid;
+    grid-template-columns: 35% 45% 20%;
+    align-items: center;
+    gap: 0;
+}
+
+.edu-degree {
+    text-align: left;
+}
+
+.edu-university {
+    text-align: left;
+}
+
+.edu-year {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Responsive Education Layout */
+@media (max-width: 680px) {
+    .edu-list li {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .edu-year {
+        text-align: left;
+    }
+}
 /* Projects */
 .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .project-card {
